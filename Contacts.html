@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมุดรายชื่อ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+    .neo-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+    }
+    .neo-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      width: 100%;
+      outline: none;
+      transition: all 0.2s ease-in-out;
+      color: #334155;
+    }
+    .neo-input:focus {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    }
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 3px solid #0ea5e9;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+    }
+    .btn-spinner {
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 2px solid #ffffff;
+      width: 16px;
+      height: 16px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8 text-slate-800">
+  
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+      <div>
+        <h1 class="text-3xl font-semibold text-slate-800">สมุดรายชื่อ (Contacts)</h1>
+        <p class="text-slate-500 mt-1">จัดการข้อมูลบุคลากร ชื่อ-สกุล อีเมล ตำแหน่ง และกลุ่ม</p>
+      </div>
+      <div class="flex space-x-2">
+        <a href="Dashboard.html" class="inline-flex items-center justify-center px-4 py-2.5 bg-white border border-slate-300 rounded-xl shadow-sm text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          Dashboard
+        </a>
+        <a href="Index.html" class="inline-flex items-center justify-center px-4 py-2.5 bg-white border border-slate-300 rounded-xl shadow-sm text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          สร้างนัดหมายใหม่
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Left: Add Contact Form -->
+      <div class="lg:col-span-1">
+        <div class="neo-card p-6 shadow-sm sticky top-8 border-t-4 border-t-emerald-500">
+          <h2 class="text-lg font-semibold text-slate-800 mb-4 flex items-center">
+            <svg class="w-5 h-5 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+            เพิ่มรายชื่อใหม่
+          </h2>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อ-สกุล <span class="text-red-500">*</span></label>
+                <input type="text" id="name" class="neo-input" required placeholder="เช่น สมชาย ใจดี">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">อีเมล <span class="text-red-500">*</span></label>
+                <input type="email" id="email" class="neo-input" required placeholder="somchai@example.com">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">ตำแหน่ง</label>
+                <input type="text" id="position" class="neo-input" placeholder="เช่น Developer, Manager">
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">กลุ่ม/แผนก</label>
+                <input type="text" id="group" class="neo-input" placeholder="เช่น IT, HR, Marketing">
+              </div>
+            </div>
+            <button type="submit" id="submitBtn" class="mt-6 w-full bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center shadow-sm">
+              <span id="btnText">บันทึกรายชื่อ</span>
+            </button>
+            <div id="messageBox" class="mt-4 p-3 rounded-lg hidden text-sm text-center border"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Contact List -->
+      <div class="lg:col-span-2">
+        <div class="neo-card overflow-hidden shadow-sm">
+          <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+            <h2 class="font-semibold text-slate-800 text-lg">รายชื่อทั้งหมด</h2>
+            <span class="text-sm font-medium bg-slate-200 text-slate-700 px-3 py-1 rounded-full" id="totalContacts">0 รายการ</span>
+          </div>
+          
+          <!-- Loading -->
+          <div id="loading" class="text-center py-16">
+            <div class="spinner mb-4"></div>
+            <p class="text-slate-500 font-medium">กำลังโหลดข้อมูล...</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table id="contactsTable" class="w-full text-left border-collapse hidden">
+              <thead>
+                <tr class="bg-white text-slate-500 text-sm border-b border-slate-200">
+                  <th class="py-4 px-6 font-medium">ชื่อ-สกุล</th>
+                  <th class="py-4 px-6 font-medium">อีเมล</th>
+                  <th class="py-4 px-6 font-medium">ตำแหน่ง</th>
+                  <th class="py-4 px-6 font-medium">กลุ่ม/แผนก</th>
+                </tr>
+              </thead>
+              <tbody id="contacts-list" class="divide-y divide-slate-100 text-sm">
+                <!-- JS Injected -->
+              </tbody>
+            </table>
+          </div>
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    window.onload = function() {
+      loadContacts();
+    };
+
+    function loadContacts() {
+      if (!CONFIG.GAS_WEBAPP_URL || CONFIG.GAS_WEBAPP_URL === "ใส่_WEB_APP_URL_ที่นี่") {
+        document.getElementById('loading').innerHTML = '<p class="text-red-500">กรุณาตั้งค่า GAS_WEBAPP_URL ในไฟล์ config.js</p>';
+        return;
+      }
+
+      fetch(CONFIG.GAS_WEBAPP_URL + '?action=getContacts')
+        .then(res => res.json())
+        .then(response => {
+          document.getElementById('loading').classList.add('hidden');
+          if (response.success) {
+            renderContacts(response.data);
+            document.getElementById('contactsTable').classList.remove('hidden');
+          } else {
+            document.getElementById('loading').innerHTML = '<p class="text-red-500">โหลดข้อมูลล้มเหลว: ' + response.error + '</p>';
+            document.getElementById('loading').classList.remove('hidden');
+          }
+        })
+        .catch(error => {
+          document.getElementById('loading').innerHTML = '<p class="text-red-500">การเชื่อมต่อล้มเหลว</p>';
+        });
+    }
+
+    function renderContacts(contacts) {
+      const list = document.getElementById('contacts-list');
+      document.getElementById('totalContacts').innerText = contacts.length + ' รายการ';
+      
+      if (contacts.length === 0) {
+        list.innerHTML = '<tr><td colspan="4" class="py-12 text-center text-slate-500">ยังไม่มีรายชื่อในระบบ</td></tr>';
+        return;
+      }
+
+      let html = '';
+      contacts.forEach(c => {
+        html += \`
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-4 px-6 font-medium text-slate-800">\${c.name}</td>
+            <td class="py-4 px-6 text-slate-600">\${c.email}</td>
+            <td class="py-4 px-6 text-slate-600">
+              \${c.position ? \`<span class="bg-slate-100 border border-slate-200 text-slate-600 px-3 py-1 rounded-md text-xs">\${c.position}</span>\` : '<span class="text-slate-300">-</span>'}
+            </td>
+            <td class="py-4 px-6 text-slate-600">
+              \${c.group ? \`<span class="bg-sky-50 border border-sky-100 text-sky-700 px-3 py-1 rounded-md text-xs font-medium">\${c.group}</span>\` : '<span class="text-slate-300">-</span>'}
+            </td>
+          </tr>
+        \`;
+      });
+      list.innerHTML = html;
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      const messageBox = document.getElementById('messageBox');
+      
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="btn-spinner"></span>กำลังบันทึก...';
+      messageBox.classList.add('hidden');
+      
+      const data = {
+        action: 'createContact',
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        position: document.getElementById('position').value,
+        group: document.getElementById('group').value
+      };
+
+      fetch(CONFIG.GAS_WEBAPP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(response => {
+          btn.disabled = false;
+          btnText.innerText = 'บันทึกรายชื่อ';
+          
+          if(response.success) {
+            messageBox.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200');
+            messageBox.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+            messageBox.innerHTML = 'บันทึกรายชื่อสำเร็จ!';
+            document.getElementById('contactForm').reset();
+            
+            // Reload contacts table
+            setTimeout(() => {
+              messageBox.classList.add('hidden');
+              document.getElementById('contactsTable').classList.add('hidden');
+              document.getElementById('loading').classList.remove('hidden');
+              document.getElementById('loading').innerHTML = '<div class="spinner mb-4"></div><p class="text-slate-500 font-medium">กำลังโหลดข้อมูล...</p>';
+              loadContacts();
+            }, 1000);
+          } else {
+            messageBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+            messageBox.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+            messageBox.innerHTML = 'เกิดข้อผิดพลาด: ' + response.error;
+          }
+        })
+        .catch(error => {
+          btn.disabled = false;
+          btnText.innerText = 'บันทึกรายชื่อ';
+          
+          messageBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+          messageBox.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+          messageBox.innerHTML = 'การเชื่อมต่อล้มเหลว: ' + error.message;
+        });
+    }
+  </script>
+</body>
+</html>

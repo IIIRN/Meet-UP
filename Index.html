@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบนัดหมายการประชุม Google Meet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+    }
+    .neo-container {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      overflow: hidden;
+    }
+    .neo-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      width: 100%;
+      outline: none;
+      transition: all 0.2s ease-in-out;
+      color: #334155;
+      background-color: #f8fafc;
+    }
+    .neo-input:focus {
+      border-color: #0ea5e9;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    }
+    .neo-button {
+      background-color: #0ea5e9;
+      color: white;
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.2);
+    }
+    .neo-button:hover {
+      background-color: #0284c7;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 8px -1px rgba(14, 165, 233, 0.3);
+    }
+    .neo-button:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 3px solid #ffffff;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+      margin-top: -2px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Cover Image / Gradient */
+    .form-header {
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      position: relative;
+    }
+    .form-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(to top, rgba(255,255,255,1), rgba(255,255,255,0));
+    }
+    
+    /* Custom Scrollbar for Modal */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 md:p-8 text-slate-800">
+
+  <div class="w-full max-w-4xl">
+    
+    <!-- Form Container -->
+    <div class="neo-container">
+      
+      <!-- Premium Header -->
+      <div class="form-header pt-10 pb-12 px-8 md:px-12 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-center">
+          <div class="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mr-6 border border-white/30 shadow-inner flex-shrink-0">
+            <!-- Google Meet Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight">นัดหมายการประชุม</h2>
+            <p class="text-sky-100 mt-1.5 font-medium text-sm md:text-base">ระบบสร้างลิงก์ Google Meet และจัดการเวลาอัตโนมัติ</p>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex space-x-2 relative z-10 self-start md:self-center">
+          <a href="Contacts.html" class="inline-flex items-center text-sm font-medium text-sky-900 bg-white/90 hover:bg-white px-4 py-2.5 rounded-xl backdrop-blur-sm shadow-sm transition-colors border border-white/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            สมุดรายชื่อ
+          </a>
+          <a href="Dashboard.html" class="inline-flex items-center text-sm font-medium text-sky-900 bg-white/90 hover:bg-white px-4 py-2.5 rounded-xl backdrop-blur-sm shadow-sm transition-colors border border-white/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            เปิด Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Form Body -->
+      <div class="p-8 md:px-12 md:pb-12 bg-white relative z-10">
+        <form id="meetingForm" onsubmit="submitForm(event)">
+          
+          <!-- 2 Columns Layout -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            
+            <!-- Left Column: Meeting Info -->
+            <div class="space-y-6">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">หัวข้อการประชุม (Subject) <span class="text-red-500">*</span></label>
+                <input type="text" id="subject" class="neo-input" required placeholder="เช่น ประชุมสรุปโปรเจกต์รายเดือน, ทีมสแตนด์อัพ">
+              </div>
+              
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2 flex items-center justify-between">
+                  <span>รายชื่ออีเมลผู้เข้าร่วม <span class="text-red-500">*</span></span>
+                  <button type="button" onclick="openContactModal()" class="text-sky-600 hover:text-sky-700 text-xs font-medium flex items-center bg-sky-50 hover:bg-sky-100 px-2.5 py-1.5 rounded-md transition-colors border border-sky-100">
+                    <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    เลือกจากรายชื่อ/กลุ่ม
+                  </button>
+                </label>
+                <!-- เปลี่ยนจาก input เป็น textarea เพื่อให้มีพื้นที่กว้างขึ้นในการใส่อีเมลหลายคน -->
+                <textarea id="emails" class="neo-input resize-none h-[116px]" required placeholder="user1@example.com, user2@example.com"></textarea>
+              </div>
+            </div>
+
+            <!-- Right Column: Date & Time -->
+            <div class="bg-slate-50 p-6 md:p-8 rounded-2xl border border-slate-100 flex flex-col justify-center">
+              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-widest mb-4 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                กำหนดเวลา
+              </h3>
+              
+              <div class="space-y-5">
+                <div>
+                  <label class="block text-sm font-medium text-slate-600 mb-2">วันที่และเวลาเริ่ม <span class="text-red-500">*</span></label>
+                  <input type="datetime-local" id="startDatetime" class="neo-input bg-white" required>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-slate-600 mb-2">ระยะเวลา <span class="text-red-500">*</span></label>
+                  <select id="duration" class="neo-input bg-white">
+                    <option value="30">30 นาที</option>
+                    <option value="60">1 ชั่วโมง</option>
+                    <option value="90">1 ชั่วโมง 30 นาที</option>
+                    <option value="120">2 ชั่วโมง</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Footer Actions (Message & Button) -->
+          <div class="flex flex-col md:flex-row items-center justify-between border-t border-slate-100 pt-8 mt-2">
+            
+            <!-- Message Box (Left/Top) -->
+            <div id="messageBox" class="w-full md:w-3/5 p-4 rounded-xl hidden text-sm border mb-4 md:mb-0 mr-0 md:mr-6"></div>
+            
+            <!-- Submit Button (Right/Bottom) -->
+            <div class="w-full md:w-auto flex justify-end flex-grow">
+              <button type="submit" id="submitBtn" class="neo-button w-full md:w-auto flex items-center justify-center">
+                <span id="btnText" class="flex items-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                  </svg>
+                  บันทึกนัดหมาย
+                </span>
+              </button>
+            </div>
+
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Selection Modal -->
+  <div id="contactModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden transform transition-all">
+      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+        <h3 class="text-lg font-semibold text-slate-800 flex items-center">
+          <svg class="w-5 h-5 mr-2 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          เลือกผู้เข้าร่วมการประชุม
+        </h3>
+        <button type="button" onclick="closeContactModal()" class="text-slate-400 hover:text-slate-600 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      
+      <div class="p-6 overflow-y-auto flex-grow custom-scrollbar">
+        <div id="modalLoading" class="text-center py-8">
+          <div class="spinner !border-slate-300 !border-t-sky-500 mb-3"></div>
+          <p class="text-sm text-slate-500">กำลังโหลดข้อมูล...</p>
+        </div>
+
+        <div id="modalContent" class="hidden space-y-6">
+          <div>
+            <h4 class="text-sm font-bold text-slate-700 mb-3 uppercase tracking-wider border-b border-slate-100 pb-2">เลือกตามกลุ่ม (Groups)</h4>
+            <div id="groupList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <!-- Groups injected here -->
+            </div>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-slate-700 mb-3 uppercase tracking-wider border-b border-slate-100 pb-2 mt-2">เลือกรายบุคคล (Individuals)</h4>
+            <div id="individualList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Individuals injected here -->
+            </div>
+          </div>
+        </div>
+        
+        <div id="modalError" class="hidden text-center py-8 text-red-500 text-sm bg-red-50 rounded-xl border border-red-100"></div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end space-x-3">
+        <button type="button" onclick="closeContactModal()" class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 font-medium text-sm transition-colors">ยกเลิก</button>
+        <button type="button" onclick="confirmContactSelection()" class="px-4 py-2 bg-sky-500 text-white rounded-lg hover:bg-sky-600 font-medium text-sm transition-colors shadow-sm">ยืนยันและเพิ่มลงในฟอร์ม</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    let cachedContacts = [];
+    let selectedEmails = new Set();
+    let isContactsLoaded = false;
+
+    window.onload = function() {
+      // เซ็ตค่า Default เป็นเวลาปัจจุบัน
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById('startDatetime').value = now.toISOString().slice(0,16);
+    };
+
+    function openContactModal() {
+      document.getElementById('contactModal').classList.remove('hidden');
+      if (!isContactsLoaded) {
+        fetchContacts();
+      } else {
+        syncSelectedEmails(); // reset checkboxes based on textarea
+      }
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.add('hidden');
+    }
+
+    function fetchContacts() {
+      document.getElementById('modalLoading').classList.remove('hidden');
+      document.getElementById('modalContent').classList.add('hidden');
+      document.getElementById('modalError').classList.add('hidden');
+
+      if (!CONFIG.GAS_WEBAPP_URL || CONFIG.GAS_WEBAPP_URL === "ใส่_WEB_APP_URL_ที่นี่") {
+        document.getElementById('modalLoading').classList.add('hidden');
+        document.getElementById('modalError').innerHTML = 'กรุณาตั้งค่า GAS_WEBAPP_URL ก่อน';
+        document.getElementById('modalError').classList.remove('hidden');
+        return;
+      }
+
+      fetch(CONFIG.GAS_WEBAPP_URL + '?action=getContacts')
+        .then(res => res.json())
+        .then(res => {
+          document.getElementById('modalLoading').classList.add('hidden');
+          if (res.success) {
+            cachedContacts = res.data;
+            isContactsLoaded = true;
+            renderContactsModal(res.data);
+          } else {
+            document.getElementById('modalError').innerHTML = res.error;
+            document.getElementById('modalError').classList.remove('hidden');
+          }
+        })
+        .catch(err => {
+          document.getElementById('modalLoading').classList.add('hidden');
+          document.getElementById('modalError').innerHTML = 'การเชื่อมต่อล้มเหลว';
+          document.getElementById('modalError').classList.remove('hidden');
+        });
+    }
+
+    function renderContactsModal(contacts) {
+      const groupList = document.getElementById('groupList');
+      const individualList = document.getElementById('individualList');
+      
+      groupList.innerHTML = '';
+      individualList.innerHTML = '';
+      
+      // Extract groups
+      const groups = {};
+      contacts.forEach(c => {
+        if (c.email) {
+          if (c.group) {
+            if (!groups[c.group]) groups[c.group] = [];
+            groups[c.group].push(c);
+          }
+        }
+      });
+      
+      // Render Groups
+      Object.keys(groups).forEach(grp => {
+        const emails = groups[grp].map(c => c.email).join(',');
+        groupList.innerHTML += \`
+          <label class="flex items-start p-3 border border-slate-200 rounded-xl hover:bg-sky-50 cursor-pointer transition-colors group-label bg-white">
+            <input type="checkbox" class="mt-1 w-4 h-4 text-sky-600 rounded border-slate-300 focus:ring-sky-500 group-chk" data-emails="\${emails}" onchange="toggleGroup(this)">
+            <div class="ml-3">
+              <div class="text-sm font-semibold text-slate-800">\${grp}</div>
+              <div class="text-xs text-slate-500 mt-0.5">\${groups[grp].length} คน</div>
+            </div>
+          </label>
+        \`;
+      });
+      if (Object.keys(groups).length === 0) {
+        groupList.innerHTML = '<p class="text-sm text-slate-400 col-span-full">ไม่มีข้อมูลกลุ่ม</p>';
+      }
+
+      // Render Individuals
+      contacts.forEach(c => {
+        if (c.email) {
+          individualList.innerHTML += \`
+            <label class="flex items-start p-3 border border-slate-200 rounded-xl hover:bg-sky-50 cursor-pointer transition-colors bg-white">
+              <input type="checkbox" class="mt-1 w-4 h-4 text-sky-600 rounded border-slate-300 focus:ring-sky-500 ind-chk" value="\${c.email}" onchange="toggleIndividual(this)">
+              <div class="ml-3">
+                <div class="text-sm font-semibold text-slate-800">\${c.name}</div>
+                <div class="text-xs text-slate-500 mt-0.5">\${c.email} \${c.position ? \`(\${c.position})\` : ''}</div>
+              </div>
+            </label>
+          \`;
+        }
+      });
+      if (contacts.length === 0) {
+        individualList.innerHTML = '<p class="text-sm text-slate-400 col-span-full">ยังไม่มีรายชื่อ</p>';
+      }
+
+      document.getElementById('modalContent').classList.remove('hidden');
+      syncSelectedEmails();
+    }
+
+    function syncSelectedEmails() {
+      // Get current emails from textarea
+      const current = document.getElementById('emails').value.split(',').map(e => e.trim()).filter(e => e);
+      selectedEmails = new Set(current);
+      
+      // Update individual checkboxes
+      document.querySelectorAll('.ind-chk').forEach(chk => {
+        chk.checked = selectedEmails.has(chk.value);
+      });
+      
+      document.querySelectorAll('.group-chk').forEach(chk => {
+        const emails = chk.getAttribute('data-emails').split(',');
+        chk.checked = emails.every(e => selectedEmails.has(e));
+      });
+    }
+
+    function toggleIndividual(chk) {
+      if (chk.checked) selectedEmails.add(chk.value);
+      else selectedEmails.delete(chk.value);
+      
+      // Update group checks visually
+      document.querySelectorAll('.group-chk').forEach(groupChk => {
+        const emails = groupChk.getAttribute('data-emails').split(',');
+        groupChk.checked = emails.every(e => selectedEmails.has(e));
+      });
+    }
+
+    function toggleGroup(chk) {
+      const emails = chk.getAttribute('data-emails').split(',');
+      emails.forEach(e => {
+        if (chk.checked) {
+          selectedEmails.add(e);
+          const indChk = document.querySelector(\`.ind-chk[value="\${e}"]\`);
+          if (indChk) indChk.checked = true;
+        } else {
+          selectedEmails.delete(e);
+          const indChk = document.querySelector(\`.ind-chk[value="\${e}"]\`);
+          if (indChk) indChk.checked = false;
+        }
+      });
+    }
+
+    function confirmContactSelection() {
+      document.getElementById('emails').value = Array.from(selectedEmails).join(', ');
+      closeContactModal();
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      const messageBox = document.getElementById('messageBox');
+      
+      // Loading state
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="spinner"></span>กำลังดำเนินการ...';
+      
+      // Reset message box styling
+      messageBox.className = 'w-full md:w-3/5 p-4 rounded-xl hidden text-sm border mb-4 md:mb-0 mr-0 md:mr-6';
+      
+      const data = {
+        action: 'createMeeting',
+        subject: document.getElementById('subject').value,
+        emails: document.getElementById('emails').value,
+        startDatetime: document.getElementById('startDatetime').value,
+        duration: document.getElementById('duration').value
+      };
+
+      // Validation Config
+      if (!CONFIG.GAS_WEBAPP_URL || CONFIG.GAS_WEBAPP_URL === "ใส่_WEB_APP_URL_ที่นี่") {
+        alert("กรุณาตั้งค่า GAS_WEBAPP_URL ในไฟล์ config.js ก่อนใช้งาน");
+        resetButton(btn, btnText);
+        return;
+      }
+
+      // API Call
+      fetch(CONFIG.GAS_WEBAPP_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8' // เลี่ยง CORS Preflight ใน GAS
+        },
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(response => {
+          resetButton(btn, btnText);
+          
+          if(response.success) {
+            messageBox.classList.remove('hidden');
+            messageBox.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+            messageBox.innerHTML = `
+              <div class="font-semibold mb-1 flex items-center">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                สร้างการประชุมสำเร็จ!
+              </div>
+              <a href="${response.link}" target="_blank" class="underline hover:text-emerald-800 font-medium inline-flex items-center">
+                คลิกที่นี่เพื่อเข้าสู่การประชุม Teams
+              </a>
+            `;
+            // Reset Form & Time
+            document.getElementById('meetingForm').reset();
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('startDatetime').value = now.toISOString().slice(0,16);
+          } else {
+            messageBox.classList.remove('hidden');
+            messageBox.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+            messageBox.innerHTML = '<div class="font-semibold mb-1">เกิดข้อผิดพลาด:</div>' + response.error;
+          }
+        })
+        .catch(error => {
+          resetButton(btn, btnText);
+          
+          messageBox.classList.remove('hidden');
+          messageBox.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+          messageBox.innerHTML = '<div class="font-semibold mb-1">การเชื่อมต่อล้มเหลว:</div>' + error.message;
+        });
+    }
+
+    function resetButton(btn, btnText) {
+      btn.disabled = false;
+      btnText.innerHTML = `
+        <span class="flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+          </svg>
+          บันทึกนัดหมาย
+        </span>`;
+    }
+  </script>
+</body>
+</html>
